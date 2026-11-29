@@ -4,7 +4,7 @@ import { tanstackStart } from "@tanstack/react-start/plugin/vite"
 import viteReact from "@vitejs/plugin-react"
 import { nitro } from "nitro/vite"
 import { defineConfig } from "vite"
-import { securityRouteRules } from "../../security-headers"
+import { createSecurityRouteRules } from "../../security-headers"
 
 const config = defineConfig({
   resolve: { tsconfigPaths: true },
@@ -12,7 +12,7 @@ const config = defineConfig({
     contentCollections(),
     nitro({
       preset: process.env.VERCEL ? "vercel" : undefined,
-      routeRules: securityRouteRules,
+      routeRules: createSecurityRouteRules({ allowEval: true }),
       rollupConfig: {
         plugins: [
           {

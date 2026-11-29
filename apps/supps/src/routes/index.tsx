@@ -6,14 +6,11 @@ import {
 import { HugeiconsIcon } from "@hugeicons/react"
 import { createFileRoute } from "@tanstack/react-router"
 import { Badge } from "@workspace/ui/components/badge"
-import { cn } from "@workspace/ui/lib/utils"
 import { useState } from "react"
+import { ComingSoonNote } from "@/components/coming-soon-note"
+import { DsheaDisclaimer } from "@/components/dshea-disclaimer"
 import { EducationSection } from "@/components/education-section"
 import { HowItWorks } from "@/components/how-it-works"
-import { Marquee } from "@/components/marquee"
-import { PerfectBlendSection } from "@/components/tag-chart"
-import { WaitlistForm } from "@/components/waitlist-form"
-import { TAGS } from "@/lib/supplements"
 
 export const Route = createFileRoute("/")({ component: App })
 
@@ -48,8 +45,9 @@ function App() {
               Blends
             </h1>
             <p className="text-lg text-muted-foreground">
-              Everyone is unique; supplements you take should be too. Get
-              notified when personalized supplement blends are available below.
+              Everyone is unique; supplements you take should be too.
+              Personalized blends are a concept we&apos;re exploring, not a
+              product you can buy yet.
             </p>
 
             <div className="flex flex-wrap gap-2">
@@ -70,7 +68,7 @@ function App() {
               </Badge>
             </div>
 
-            <WaitlistForm />
+            <ComingSoonNote />
           </div>
 
           <div className="relative">
@@ -92,7 +90,7 @@ function App() {
               title: "Optimized for You",
               icon: Target02Icon,
               description:
-                "Everyone has different goals, so everyone needs different supplements to achieve those goals.",
+                "Everyone has different goals and preferences. Pick only the ingredients you want.",
             },
             {
               title: "No Proprietary Blends",
@@ -134,53 +132,6 @@ function App() {
         />
       </section>
 
-      <PerfectBlendSection selectedIds={selectedSupps} />
-
-      <section className="py-8 relative overflow-hidden">
-        {/* Fade gradients */}
-        <div className="absolute inset-y-0 left-0 w-32 bg-linear-to-r from-background to-transparent z-10 pointer-events-none" />
-        <div className="absolute inset-y-0 right-0 w-32 bg-linear-to-l from-background to-transparent z-10 pointer-events-none" />
-
-        <div className="flex flex-col gap-4">
-          <Marquee pauseOnHover className="[--duration:40s]">
-            {Object.values(TAGS)
-              .slice(0, Math.ceil(Object.values(TAGS).length / 2))
-              .map((tag) => (
-                <Badge
-                  key={tag.label}
-                  variant="secondary"
-                  className={cn(
-                    "text-sm h-10 px-4 gap-2 mx-4 whitespace-nowrap",
-                    tag.color,
-                    tag.darkColor,
-                  )}
-                >
-                  <HugeiconsIcon icon={tag.icon} className="size-4" />
-                  {tag.label}
-                </Badge>
-              ))}
-          </Marquee>
-          <Marquee pauseOnHover reverse className="[--duration:50s]">
-            {Object.values(TAGS)
-              .slice(Math.ceil(Object.values(TAGS).length / 2))
-              .map((tag) => (
-                <Badge
-                  key={tag.label}
-                  variant="secondary"
-                  className={cn(
-                    "text-sm h-10 px-4 gap-2 mx-4 whitespace-nowrap",
-                    tag.color,
-                    tag.darkColor,
-                  )}
-                >
-                  <HugeiconsIcon icon={tag.icon} className="size-4" />
-                  {tag.label}
-                </Badge>
-              ))}
-          </Marquee>
-        </div>
-      </section>
-
       <EducationSection />
 
       <section className="container py-24">
@@ -191,22 +142,17 @@ function App() {
 
           <div className="flex flex-col gap-4 max-w-2xl relative z-10">
             <h2 className="text-4xl md:text-6xl font-black uppercase italic leading-none text-balance">
-              Ready to <span className="text-primary">Boost</span> Your
-              Performance?
+              <span className="text-primary">Coming</span> Soon
             </h2>
             <p className="text-muted-foreground text-lg text-pretty">
-              Join the waitlist to be the first to know when we launch our
-              personalized supplement blends.
+              Personalized supplement blends aren&apos;t available yet, and
+              there&apos;s no waitlist. Check back here for updates.
             </p>
           </div>
-
-          <WaitlistForm />
-
-          <p className="text-xs text-muted-foreground relative z-10">
-            By signing up, you agree to receive updates about BioBoost.
-          </p>
         </div>
       </section>
+
+      <DsheaDisclaimer />
     </div>
   )
 }

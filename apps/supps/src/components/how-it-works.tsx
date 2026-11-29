@@ -1,4 +1,3 @@
-import { useState, useMemo, type Dispatch, type SetStateAction } from "react"
 import {
   Card,
   CardContent,
@@ -6,15 +5,14 @@ import {
   CardTitle,
 } from "@workspace/ui/components/card"
 import { Checkbox } from "@workspace/ui/components/checkbox"
-import { Slider } from "@workspace/ui/components/slider"
 import { Label } from "@workspace/ui/components/label"
-import { Badge } from "@workspace/ui/components/badge"
+import { Slider } from "@workspace/ui/components/slider"
 import {
   ToggleGroup,
   ToggleGroupItem,
 } from "@workspace/ui/components/toggle-group"
 import { cn } from "@workspace/ui/lib/utils"
-import { HugeiconsIcon } from "@hugeicons/react"
+import { type Dispatch, type SetStateAction, useMemo, useState } from "react"
 import { SUPPLEMENTS, type Supplement } from "@/lib/supplements"
 
 export function HowItWorks({
@@ -24,8 +22,8 @@ export function HowItWorks({
   selectedSupps: string[]
   setSelectedSupps: Dispatch<SetStateAction<string[]>>
 }) {
-  const [dosages, setDosages] = useState<Record<string, number>>(
-    () => Object.fromEntries(SUPPLEMENTS.map((s) => [s.id, s.recommendedDose])),
+  const [dosages, setDosages] = useState<Record<string, number>>(() =>
+    Object.fromEntries(SUPPLEMENTS.map((s) => [s.id, s.defaultDose])),
   )
   const [servings, setServings] = useState("30")
   const [flavor, setFlavor] = useState("blue-razz")
@@ -84,22 +82,6 @@ export function HowItWorks({
                       {supp.description}
                     </span>
                   </div>
-                  <div className="flex flex-wrap gap-2">
-                    {supp.tags.map((tag) => (
-                      <Badge
-                        key={tag.label}
-                        variant="secondary"
-                        className={cn(
-                          "text-[10px] h-6 px-2 gap-1.5",
-                          tag.color,
-                          tag.darkColor,
-                        )}
-                      >
-                        <HugeiconsIcon icon={tag.icon} className="size-3" />
-                        {tag.label}
-                      </Badge>
-                    ))}
-                  </div>
                 </div>
               </label>
             ))}
@@ -141,20 +123,6 @@ export function HowItWorks({
                     {supp.minDose}
                     {supp.unit}
                   </span>
-
-                  {/* Recommended Marker */}
-                  <div
-                    className="absolute top-6 flex flex-col items-center -translate-x-1/2 ml-1"
-                    style={{
-                      left: `${((supp.recommendedDose - supp.minDose) / (supp.maxDose - supp.minDose)) * 100}%`,
-                    }}
-                  >
-                    <div className="h-2 w-px bg-primary mb-1" />
-                    <span className="text-[10px] text-primary font-bold font-mono uppercase whitespace-nowrap">
-                      Rec: {supp.recommendedDose}
-                      {supp.unit}
-                    </span>
-                  </div>
 
                   {/* Max Label */}
                   <span className="absolute top-6 right-0 text-[10px] text-muted-foreground font-mono uppercase text-right">
@@ -230,9 +198,9 @@ export function HowItWorks({
         </div>
       </div>
 
-      {/* Right Column - Sticky Nutrition Label */}
+      {/* Right Column - Sticky blend preview */}
       <div className="md:sticky md:top-24">
-        <NutritionLabel
+        <BlendPreview
           supplements={selectedData}
           dosages={dosages}
           servings={servings}
@@ -243,7 +211,7 @@ export function HowItWorks({
   )
 }
 
-function NutritionLabel({
+function BlendPreview({
   supplements,
   dosages,
   servings,
@@ -255,71 +223,35 @@ function NutritionLabel({
   flavor: string
 }) {
   return (
-    <Card className="w-full max-w-md mx-auto bg-card text-card-foreground shadow-2xl border-[3px] border-foreground rounded-none">
-      <CardHeader className="pb-2 border-b-[8px] border-foreground">
-        <CardTitle className="text-4xl font-black italic uppercase leading-none">
-          Supplement Facts
-        </CardTitle>
-        <div className="text-sm font-bold flex flex-col mt-2">
-          <span>Servings per container: {servings}</span>
-          <div className="flex justify-between">
-            <span>Serving Size</span>
-            <span className="font-black">1 Scoop (~15g)</span>
-          </div>
-        </div>
+    <Card className="w-full max-w-md mx-auto">
+      <CardHeader>
+        <CardTitle className="text-2xl font-bold">Your Blend</CardTitle>
+        <p className="text-sm text-muted-foreground">
+          Concept preview only. This is not a product for sale.
+        </p>
       </CardHeader>
-      <CardContent className="pt-4 flex flex-col gap-1">
-        <div className="flex justify-between items-end border-b-2 border-foreground pb-1 mb-1">
-          <span className="text-sm font-black uppercase">
-            Amount Per Serving
-          </span>
-          <span className="text-lg font-black italic">Daily Value %</span>
-        </div>
-
-        <div className="flex justify-between border-b border-foreground py-0.5 font-bold">
-          <span>Calories</span>
-          <span>5</span>
-        </div>
-
+      <CardContent className="flex flex-col gap-1">
         {supplements.length === 0 && (
-          <div className="py-8 text-center text-muted-foreground font-bold uppercase italic">
+          <p className="py-8 text-center text-muted-foreground">
             No ingredients selected
-          </div>
+          </p>
         )}
 
         {supplements.map((supp) => (
           <div
             key={supp.id}
-            className="flex justify-between border-b border-foreground py-1 font-bold"
+            className="flex justify-between border-b border-border py-2"
           >
             <span>{supp.name}</span>
-            <div className="flex items-baseline gap-2">
-              <span>
-                {dosages[supp.id]}
-                {supp.unit}
-              </span>
-              <span className="text-xs">*</span>
-            </div>
+            <span className="font-mono">
+              {dosages[supp.id]} {supp.unit}
+            </span>
           </div>
         ))}
 
-        <div className="mt-4 pt-2 border-t-[6px] border-foreground">
-          <p className="text-[10px] leading-tight font-bold italic">
-            * Percent Daily Values are based on a 2,000 calorie diet.
-          </p>
-          <p className="text-[10px] leading-tight font-bold italic">
-            † Daily Value not established.
-          </p>
-        </div>
-
-        <div className="mt-4 flex flex-col gap-1 text-[10px] font-bold uppercase">
-          <div>
-            <span className="bg-foreground text-background px-1">
-              Other Ingredients:
-            </span>{" "}
-            Natural & Artificial Flavors, Citric Acid, Malic Acid, Sucralose,
-            Acesulfame Potassium, {flavor.replace("-", " ")} color.
-          </div>
+        <div className="flex justify-between py-2 text-sm text-muted-foreground">
+          <span>{servings} servings</span>
+          <span className="capitalize">{flavor.replace("-", " ")}</span>
         </div>
       </CardContent>
     </Card>

@@ -30,7 +30,7 @@ export const Route = createRootRoute({
       {
         name: "description",
         content:
-          "Optimize your performance with personalized supplement blends. Tailored to your goals, no proprietary blends, no more DIY. Join the waitlist for BioBoost.",
+          "Personalized supplement blends from BioBoost: pick your ingredients and amounts, no proprietary blends, no more DIY. Coming soon.",
       },
       {
         name: "keywords",
@@ -44,7 +44,7 @@ export const Route = createRootRoute({
       {
         property: "og:description",
         content:
-          "Optimize your performance with personalized supplement blends tailored to your unique goals. No proprietary blends, just quality ingredients.",
+          "Personalized supplement blends: pick your ingredients and amounts. No proprietary blends. Coming soon.",
       },
       {
         property: "og:image",
@@ -65,7 +65,7 @@ export const Route = createRootRoute({
       {
         name: "twitter:description",
         content:
-          "Get notified when personalized supplement blends are available. No more proprietary blends or DIY measuring.",
+          "Personalized supplement blends are coming soon. No proprietary blends or DIY measuring.",
       },
       {
         name: "twitter:image",
