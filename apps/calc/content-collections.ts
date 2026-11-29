@@ -1,5 +1,4 @@
 import { defineCollection, defineConfig } from "@content-collections/core"
-import { compileMDX } from "@content-collections/mdx"
 import { z } from "zod"
 
 const calculators = defineCollection({
@@ -18,11 +17,9 @@ const calculators = defineCollection({
     ),
     content: z.string(),
   }),
-  transform: async (document, context) => {
-    const mdx = await compileMDX(context, document)
+  transform: (document) => {
     return {
       ...document,
-      mdx,
       group: document._meta.directory,
       slug: document._meta.fileName.replace(/\.mdx$/, ""),
     }

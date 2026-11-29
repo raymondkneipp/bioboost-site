@@ -5,14 +5,16 @@ import viteReact from "@vitejs/plugin-react"
 import { nitro } from "nitro/vite"
 import { defineConfig } from "vite"
 import { createSecurityRouteRules } from "../../security-headers"
+import { mdx } from "./mdx-plugin"
 
 const config = defineConfig({
   resolve: { tsconfigPaths: true },
   plugins: [
     contentCollections(),
+    mdx(),
     nitro({
       preset: process.env.VERCEL ? "vercel" : undefined,
-      routeRules: createSecurityRouteRules({ allowEval: true }),
+      routeRules: createSecurityRouteRules(),
       rollupConfig: {
         plugins: [
           {
