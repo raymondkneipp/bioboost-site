@@ -1,4 +1,3 @@
-import { MDXContent } from "@content-collections/mdx/react"
 import { createFileRoute, notFound } from "@tanstack/react-router"
 import {
   Accordion,
@@ -7,36 +6,37 @@ import {
   AccordionTrigger,
 } from "@workspace/ui/components/accordion"
 import { allCalculators } from "content-collections"
+import { BloodPressureCalculator } from "@/components/calculators/blood-pressure"
 import { BmiCalculator } from "@/components/calculators/bmi"
 import { BmrCalculator } from "@/components/calculators/bmr"
-import { OneRepMaxCalculator } from "@/components/calculators/one-rep-max"
 import { BodyFatCalculator } from "@/components/calculators/body-fat"
+import { CaffeineCalculator } from "@/components/calculators/caffeine"
+import { CalorieDeficitCalculator } from "@/components/calculators/calorie-deficit"
+import { CaloriesBurnedCalculator } from "@/components/calculators/calories-burned"
+import { CholesterolCalculator } from "@/components/calculators/cholesterol"
+import { DotsCalculator } from "@/components/calculators/dots-score"
+import { HeightConverter } from "@/components/calculators/height-converter"
+import { HydrationCalculator } from "@/components/calculators/hydration"
 import { IdealBodyWeightCalculator } from "@/components/calculators/ideal-body-weight"
 import { LeanBodyMassCalculator } from "@/components/calculators/lean-body-mass"
-import { TDEECalculator } from "@/components/calculators/tdee"
-import { MaintenanceCaloriesCalculator } from "@/components/calculators/maintenance-calories"
-import { CalorieDeficitCalculator } from "@/components/calculators/calorie-deficit"
-import { ProteinIntakeCalculator } from "@/components/calculators/protein-intake"
 import { MacrosCalculator } from "@/components/calculators/macros"
+import { MaintenanceCaloriesCalculator } from "@/components/calculators/maintenance-calories"
 import { MaxHeartRateCalculator } from "@/components/calculators/max-heart-rate"
-import { TargetHeartRateCalculator } from "@/components/calculators/target-heart-rate"
-import { RunningPaceCalculator } from "@/components/calculators/running-pace"
-import { VO2MaxCalculator } from "@/components/calculators/vo2-max"
-import { BloodPressureCalculator } from "@/components/calculators/blood-pressure"
-import { CholesterolCalculator } from "@/components/calculators/cholesterol"
-import { CaffeineCalculator } from "@/components/calculators/caffeine"
-import { HydrationCalculator } from "@/components/calculators/hydration"
-import { SleepCycleCalculator } from "@/components/calculators/sleep-cycle"
-import { RepMaxCalculator } from "@/components/calculators/rep-max"
-import { TrainingMaxCalculator } from "@/components/calculators/training-max"
-import { WilksCalculator } from "@/components/calculators/wilks-score"
-import { WeightLossTimelineCalculator } from "@/components/calculators/weight-loss-timeline"
-import { TargetWeightDateCalculator } from "@/components/calculators/target-weight-date"
-import { CaloriesBurnedCalculator } from "@/components/calculators/calories-burned"
-import { HeightConverter } from "@/components/calculators/height-converter"
-import { WeightConverter } from "@/components/calculators/weight-converter"
+import { OneRepMaxCalculator } from "@/components/calculators/one-rep-max"
 import { PaceConverter } from "@/components/calculators/pace-converter"
-import { DotsCalculator } from "@/components/calculators/dots-score"
+import { ProteinIntakeCalculator } from "@/components/calculators/protein-intake"
+import { RepMaxCalculator } from "@/components/calculators/rep-max"
+import { RunningPaceCalculator } from "@/components/calculators/running-pace"
+import { SleepCycleCalculator } from "@/components/calculators/sleep-cycle"
+import { TargetHeartRateCalculator } from "@/components/calculators/target-heart-rate"
+import { TargetWeightDateCalculator } from "@/components/calculators/target-weight-date"
+import { TDEECalculator } from "@/components/calculators/tdee"
+import { TrainingMaxCalculator } from "@/components/calculators/training-max"
+import { VO2MaxCalculator } from "@/components/calculators/vo2-max"
+import { WeightConverter } from "@/components/calculators/weight-converter"
+import { WeightLossTimelineCalculator } from "@/components/calculators/weight-loss-timeline"
+import { WilksCalculator } from "@/components/calculators/wilks-score"
+import { getCalculatorMdx } from "@/lib/calculator-mdx"
 
 const mdxComponents = {
   BmiCalculator,
@@ -123,12 +123,13 @@ export const Route = createFileRoute("/$group/$slug")({
 })
 
 function RouteComponent() {
-  const { faqs, mdx } = Route.useLoaderData()
+  const { faqs, group, slug } = Route.useLoaderData()
+  const Content = getCalculatorMdx(group, slug)
 
   return (
     <div className="flex flex-col gap-4">
       <div className="prose prose-sm lg:prose-base dark:prose-invert prose-headings:font-bold">
-        <MDXContent code={mdx} components={mdxComponents} />
+        {Content ? <Content components={mdxComponents} /> : null}
 
         <h2>FAQ</h2>
       </div>
