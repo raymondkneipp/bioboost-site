@@ -10,7 +10,7 @@ export function EducationSection() {
           </h2>
           <p className="text-muted-foreground text-lg leading-relaxed">
             Know the ingredients in your supplement blends and uncover their
-            purposes. Learn about the proper dosages and adjust to your needs.
+            purposes. Learn the typical amounts and adjust to your needs.
             Discover the best time to take these ingredients and more.
           </p>
         </div>
